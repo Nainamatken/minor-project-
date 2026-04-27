@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Prediction Result</h1>
+      <p class="subtitle">Probability-based output from the trained model</p>
+    </header>
+
+    <div class="card result">
+      {% if error %}
+        <div class="error">
+          <strong>Error:</strong> {{ error }}
+        </div>
+      {% else %}
+        <div class="metric">
+          <div class="metric-label">Heart Disease Risk</div>
+          <div class="metric-value">{{ risk_pct }}%</div>
+        </div>
+        <div class="pill">{{ risk_level }}</div>
+        <div class="legend">
+          <div><strong>Low</strong>: 0–30%</div>
+          <div><strong>Moderate</strong>: 31–70%</div>
+          <div><strong>High</strong>: 71–100%</div>
+        </div>
+      {% endif %}
+
+      <div class="actions">
+        <a class="btn secondary" href="/">Check Again</a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

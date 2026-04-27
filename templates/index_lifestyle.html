@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Heart Attack Prediction</title>
+</head>
+
+<body>
+  <h1>Heart Attack Risk Prediction System</h1>
+
+  <form action="/predict" method="post">
+    Age
+    <input type="number" name="age" required><br><br>
+
+    Sex
+    <select name="sex" required>
+      <option value="1">Male</option>
+      <option value="0">Female</option>
+    </select><br><br>
+
+    Chest Pain Type (cp)
+    <select name="cp" required>
+      <option value="0">Asymptomatic</option>
+      <option value="1">Typical angina</option>
+      <option value="2">Atypical angina</option>
+      <option value="3">Non-anginal pain</option>
+    </select><br><br>
+
+    Blood Pressure (trestbps)
+    <input type="number" name="trestbps" required><br><br>
+
+    Cholesterol (chol)
+    <input type="number" name="chol" required><br><br>
+
+    Fasting Blood Sugar (fbs)
+    <select name="fbs" required>
+      <option value="0">Lower than 120</option>
+      <option value="1">Greater than 120</option>
+    </select><br><br>
+
+    Smoking
+    <select name="smoking" required>
+      <option value="0">No</option>
+      <option value="1">Yes</option>
+    </select><br><br>
+
+    Alcohol Intake
+    <select name="alcohol_intake" required>
+      <option value="0">No</option>
+      <option value="1">Yes</option>
+    </select><br><br>
+
+    Physical Activity
+    <select name="physical_activity" required>
+      <option value="0">Low</option>
+      <option value="1">Moderate</option>
+      <option value="2">High</option>
+    </select><br><br>
+
+    Diet
+    <select name="diet" required>
+      <option value="0">Unhealthy</option>
+      <option value="1">Average</option>
+      <option value="2">Healthy</option>
+    </select><br><br>
+
+    Obesity
+    <select name="obesity" required>
+      <option value="0">No</option>
+      <option value="1">Yes</option>
+    </select><br><br>
+
+    <input type="submit" value="Predict">
+
+  </form>
+</body>
+
+</html>
+

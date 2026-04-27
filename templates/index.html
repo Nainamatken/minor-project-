@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CardioPredict</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <div class="badge">🩺 ML-powered cardiac risk estimate</div>
+      <h1 class="title-glow">CardioPredict: Heart Attack Risk Prediction System using ML</h1>
+      <p class="subtitle">
+        Enter basic health measurements and lifestyle factors to get a probability-based risk estimate.
+      </p>
+    </header>
+
+    <form class="card" action="/predict" method="post" autocomplete="on">
+      <div class="section">
+        <h2>Basic health</h2>
+        <p class="section-hint">These are common measurements you can usually obtain without specialized tests.</p>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span>Age</span>
+          <input type="number" name="age" min="1" max="120" placeholder="e.g., 45" required>
+        </label>
+
+        <label class="field">
+          <span>Sex</span>
+          <select name="sex" required>
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Chest Pain Type (cp)</span>
+          <select name="cp" required>
+            <option value="0">Asymptomatic</option>
+            <option value="1">Typical angina</option>
+            <option value="2">Atypical angina</option>
+            <option value="3">Non-anginal pain</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Blood Pressure (trestbps)</span>
+          <input type="number" name="trestbps" min="50" max="250" placeholder="mmHg (e.g., 120)" required>
+        </label>
+
+        <label class="field">
+          <span>Cholesterol (chol)</span>
+          <input type="number" name="chol" min="50" max="700" placeholder="mg/dL (e.g., 210)" required>
+        </label>
+
+        <label class="field">
+          <span>Fasting Blood Sugar (fbs)</span>
+          <select name="fbs" required>
+            <option value="0">Lower than 120</option>
+            <option value="1">Greater than 120</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="section">
+        <h2>Lifestyle</h2>
+        <p class="section-hint">These factors can meaningfully impact cardiovascular risk over time.</p>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span>Smoking</span>
+          <select name="smoking" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Alcohol Intake</span>
+          <select name="alcohol_intake" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Physical Activity</span>
+          <select name="physical_activity" required>
+            <option value="0">Low</option>
+            <option value="1">Moderate</option>
+            <option value="2">High</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Diet</span>
+          <select name="diet" required>
+            <option value="0">Unhealthy</option>
+            <option value="1">Average</option>
+            <option value="2">Healthy</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Obesity</span>
+          <select name="obesity" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">
+          Predict
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </form>
+
+    <footer class="footer">
+      <span class="footer-note">Naina Matken (2302615) | Nidhi (2302626) | Rida (2302647)</span>
+    </footer>
+  </main>
+</body>
+</html>
